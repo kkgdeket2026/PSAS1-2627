@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Ujian PSAS 1 Kecamatan Deket</title>
+<meta name="description" content="Portal akses ujian Penilaian Sumatif Akhir Semester 1 SD se-Kecamatan Deket.">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+</head>
+<body>
+<header><div class="head">
+  <img id="logo" class="logo" alt="Logo" width="72" height="72" referrerpolicy="no-referrer" hidden>
+  <div><h1 id="title"></h1><p class="sub" id="subtitle"></p><p id="year"></p></div>
+</div></header>
+<main>
+  <section class="intro">
+    <div><h2 id="welcome"></h2><p id="instruction"></p></div>
+    <ul class="info" id="info"></ul>
+  </section>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Cari nama sekolah..." aria-label="Cari sekolah" autocomplete="off">
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>Sekolah tidak ditemukan.</p>
+</main>
+<footer id="footer"></footer>
+<noscript><p style="padding:16px;text-align:center">Aktifkan JavaScript untuk melihat daftar ujian.</p></noscript>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var C=typeof APP_CONFIG!=="undefined"?APP_CONFIG:null,NS="http://www.w3.org/2000/svg";
+  if(!C){document.getElementById("empty").textContent="config.js gagal dimuat.";document.getElementById("empty").hidden=false;return}
+  var $=function(i){return document.getElementById(i)};
+  function icon(paths){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("fill","none");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.setAttribute("aria-hidden","true");paths.forEach(function(d){var p=document.createElementNS(NS,"path");p.setAttribute("d",d);s.appendChild(p)});return s}
+  var SCHOOL=["M3 10l9-6 9 6","M5 10v9h14v-9","M10 19v-5h4v5"], BOOK=["M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z","M4 19V5"];
+  function safeUrl(u){try{var x=new URL(u);return x.protocol==="https:"?x.href:null}catch(e){return null}}
+
+  $("title").textContent=C.title;$("subtitle").textContent=C.subtitle;$("year").textContent=C.academicYear;
+  $("welcome").textContent=C.welcome;$("instruction").textContent=C.instruction;$("footer").textContent=C.footer;
+  document.title=C.title+" – "+C.subtitle;
+  [["Kegiatan",C.title],["Wilayah",C.subtitle],["Tahun",C.academicYear]].forEach(function(r){var li=document.createElement("li");li.textContent=r[0]+": "+r[1];$("info").appendChild(li)});
+
+  var logo=$("logo"),tried=0,srcs=[C.logoUrl,C.localLogoUrl].filter(Boolean);
+  logo.onload=function(){logo.hidden=false};
+  logo.onerror=function(){tried++;if(tried<srcs.length)logo.src=srcs[tried];else logo.hidden=true};
+  if(srcs.length)logo.src=srcs[0];
+
+  var cards=[];
+  C.schools.forEach(function(s){
+    var subs=(s.subjects||[]).filter(function(j){return j.enabled!==false});
+    var card=document.createElement("article");card.className="card";
+    var h=document.createElement("h3");h.appendChild(icon(SCHOOL));var n=document.createElement("span");n.textContent=s.name;h.appendChild(n);card.appendChild(h);
+    var box=document.createElement("div");box.className="btns";
+    subs.forEach(function(j){
+      var url=safeUrl(j.url),el;
+      if(url){el=document.createElement("a");el.href=url;el.target="_blank";el.rel="noopener noreferrer";el.className="btn";el.appendChild(icon(BOOK));var t=document.createElement("span");t.textContent=j.name;el.appendChild(t)}
+      else{el=document.createElement("span");el.className="btn off";el.setAttribute("aria-disabled","true");el.textContent=j.name+" – Link Ujian Belum Tersedia"}
+      box.appendChild(el)});
+    card.appendChild(box);$("grid").appendChild(card);
+    cards.push({el:card,name:s.name.toLowerCase()});
+  });
+
+  $("q").addEventListener("input",function(){
+    var v=this.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){var ok=c.name.indexOf(v)>-1;c.el.hidden=!ok;if(ok)shown++});
+    $("empty").textContent="Sekolah tidak ditemukan.";$("empty").hidden=shown>0;
+  });
+});
+</script>
+</body>
+</html>
