@@ -235,7 +235,7 @@ const APP_CONFIG = {
 	  { id: "pjok", name: "PJOK", url: "https://script.google.com/macros/s/AKfycbyNNqPtnPmm6kBI842tsUoPoSOr4v3XqMnLYO3AOvt_tvXF8GDnq8cGJCrF7O1T1-I/exec", enabled: false },
 	  { id: "arab", name: "Bahasa Arab", url: "https://script.google.com/macros/s/AKfycbxnvTRfjCYUGnkNaXiSi-ghdtqcDobTpDBb6m4tbzXS4DqGaKnh_iFwCcL-OsFK0gTT/exec", enabled: false },
 	  { id: "mat", name: "Matematika", url: "https://script.google.com/macros/s/AKfycbwKSo-5ZMSUQ7k4TMe_IruiJ1rUgdT5SvC50V5KUTRV_ndm7fHJdSy1Go8_dWFMvpv3ng/exec", enabled: true },
-      { id: "seni", name: "Seni Budaya", url: "https://script.google.com/macros/s/AKfycbx3EMrEqgKxKfk-FZl97Wh2AtpODgLtJteKQXG2sQYRjQdXkEWv0YgfiVj7joFgGUiIaw/exec", enabled: false } ] },
+      { id: "seni", name: "Seni Budaya", url: "https://script.google.com/macros/s/AKfycbx3EMrEqgKxKfk-FZl97Wh2AtpODgLtJteKQXG2sQYRjQdXkEWv0YgfiVj7joFgGUiIaw/exec", enabled: true } ] },
     { id: "sdn-tukkerto", name: "SDN TUKKERTO", subjects: [
       { id: "agama", name: "Pendidikan Agama", url: "https://script.google.com/macros/s/AKfycbzAnxpC8XVTtrjUBpy6m8wGq28ZDzzRUlGRT2JjyeKgWYbZRRZi0ITfogZnQMfYcn-YOA/exec", enabled: false },
 	  { id: "pancasila", name: "Pendidikan Pancasila", url: "https://script.google.com/macros/s/AKfycbxZAtznG9XGezC4VxxWG1tUkiHFzfhGZ4bTcXJfkpGUMNxVHWjQev5dw5gkFunzUSftJQ/exec", enabled: false },
