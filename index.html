@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded",function(){
   if(!C){document.getElementById("empty").textContent="config.js gagal dimuat.";document.getElementById("empty").hidden=false;return}
   var $=function(i){return document.getElementById(i)};
   function icon(paths){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("fill","none");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.setAttribute("aria-hidden","true");paths.forEach(function(d){var p=document.createElementNS(NS,"path");p.setAttribute("d",d);s.appendChild(p)});return s}
-  var SCHOOL=["M3 10l9-6 9 6","M5 10v9h14v-9","M10 19v-5h4v5"], BOOK=["M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z","M4 19V5"];
+  var SCHOOL=["M3 10l9-6 9 6","M5 10v9h14v-9","M10 19v-5h4v5"], BOOK=["M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z","M4 19V5"], CHEV=["M6 9l6 6 6-6"];
   function safeUrl(u){try{var x=new URL(u);return x.protocol==="https:"?x.href:null}catch(e){return null}}
 
   $("title").textContent=C.title;$("subtitle").textContent=C.subtitle;$("year").textContent=C.academicYear;
@@ -51,13 +51,22 @@ document.addEventListener("DOMContentLoaded",function(){
   C.schools.forEach(function(s){
     var subs=(s.subjects||[]).filter(function(j){return j.enabled!==false});
     var card=document.createElement("article");card.className="card";
-    var h=document.createElement("h3");h.appendChild(icon(SCHOOL));var n=document.createElement("span");n.textContent=s.name;h.appendChild(n);card.appendChild(h);
-    var box=document.createElement("div");box.className="btns";
+    var panelId="panel-"+s.id;
+    var h=document.createElement("h3");
+    var acc=document.createElement("button");acc.type="button";acc.className="acc";acc.setAttribute("aria-expanded","false");acc.setAttribute("aria-controls",panelId);
+    acc.appendChild(icon(SCHOOL));var n=document.createElement("span");n.className="acc-name";n.textContent=s.name;acc.appendChild(n);
+    var chev=icon(CHEV);chev.setAttribute("class","chev");acc.appendChild(chev);
+    h.appendChild(acc);card.appendChild(h);
+    var box=document.createElement("div");box.className="btns";box.id=panelId;box.hidden=true;
     subs.forEach(function(j){
       var url=safeUrl(j.url),el;
       if(url){el=document.createElement("a");el.href=url;el.target="_blank";el.rel="noopener noreferrer";el.className="btn";el.appendChild(icon(BOOK));var t=document.createElement("span");t.textContent=j.name;el.appendChild(t)}
       else{el=document.createElement("span");el.className="btn off";el.setAttribute("aria-disabled","true");el.textContent=j.name+" – Link Ujian Belum Tersedia"}
       box.appendChild(el)});
+    if(!subs.length){var em=document.createElement("span");em.className="btn off";em.textContent="Belum ada mata pelajaran";box.appendChild(em)}
+    acc.addEventListener("click",function(){
+      var open=acc.getAttribute("aria-expanded")==="true";
+      acc.setAttribute("aria-expanded",open?"false":"true");box.hidden=open;card.classList.toggle("open",!open)});
     card.appendChild(box);$("grid").appendChild(card);
     cards.push({el:card,name:s.name.toLowerCase()});
   });
